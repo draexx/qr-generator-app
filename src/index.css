@@ -1,6 +1,38 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@source "../index.html", "../src/**/*.{js,ts,jsx,tsx}";
+
+@theme {
+  --color-gray-50: #f8fafc;
+  --color-gray-100: #f1f5f9;
+  --color-gray-200: #e2e8f0;
+  --color-gray-300: #cbd5e1;
+  --color-gray-400: #94a3b8;
+  --color-gray-500: #64748b;
+  --color-gray-600: #475569;
+  --color-gray-700: #334155;
+  --color-gray-800: #1e293b;
+  --color-gray-900: #0f172a;
+  --color-brand-navy: #0d0d0d;
+  --color-brand-panel: #121212;
+  --color-brand-surface: #1a1a1a;
+  --color-brand-border: #333333;
+  --color-brand-green: #47d8a0;
+  --color-brand-green-dark: #18724f;
+  --color-brand-green-hover: #36be8e;
+  --color-brand-blue: #3498db;
+  --color-brand-cyan: #3498db;
+}
+
+@layer base {
+  .dark {
+    --color-gray-600: #333333;
+    --color-gray-700: #1a1a1a;
+    --color-gray-800: #121212;
+    --color-gray-900: #0d0d0d;
+  }
+}
 
 /* Custom styles that can't be handled by Tailwind */
 @layer components {
@@ -21,7 +53,7 @@
   }
 
   input:checked + .toggle-slider {
-    @apply bg-indigo-600;
+    @apply bg-brand-green;
   }
 
   input:checked + .toggle-slider:before {

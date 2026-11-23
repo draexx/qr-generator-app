@@ -130,9 +130,6 @@ function AppModern() {
   // Estado para el tipo de QR actual
   const [type, setType] = useState<QRType>('url');
 
-  // Estado para controlar si el panel de apariencia está abierto
-  const [appearancePanelOpen, setAppearancePanelOpen] = useState(false);
-
   // Estado para el modo oscuro
   const [isDarkMode, setIsDarkMode] = useState(() => {
     if (typeof window !== 'undefined') {
@@ -513,52 +510,39 @@ function AppModern() {
   }, [handleAppearanceChange]);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800 text-gray-900 dark:text-gray-100 transition-colors duration-200">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 dark:from-brand-navy dark:to-brand-navy text-slate-900 dark:text-slate-100 transition-colors duration-200">
       {/* Header */}
-      <header className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md shadow-sm sticky top-0 z-10 border-b border-gray-200 dark:border-gray-700">
+      <header className="bg-white/80 dark:bg-gray-800/95 backdrop-blur-md shadow-sm sticky top-0 z-10 border-b border-gray-200 dark:border-gray-700">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center">
               <div className="flex-shrink-0 flex items-center">
-                <div className="h-8 w-8 rounded-md bg-gradient-to-r from-indigo-600 to-purple-600 flex items-center justify-center">
+                <div className="h-8 w-8 rounded-md bg-gradient-to-r from-brand-blue to-brand-green flex items-center justify-center">
                   <FiCode className="h-5 w-5 text-white" />
                 </div>
-                <span className="ml-2 text-xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent dark:from-indigo-400 dark:to-purple-400">
+                <span className="ml-2 text-xl font-bold bg-gradient-to-r from-brand-blue to-brand-green bg-clip-text text-transparent">
                   QR Generator
                 </span>
               </div>
-              <nav className="hidden md:ml-10 md:flex space-x-1">
-                <button
-                  onClick={() => setAppearancePanelOpen(!appearancePanelOpen)}
-                  className={`px-3 py-2 text-sm font-medium rounded-md ${
-                    appearancePanelOpen
-                      ? 'text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-900/30'
-                      : 'text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-gray-100 dark:hover:bg-gray-700/50'
-                  }`}
-                >
-                  <FiEye className="inline mr-1.5 -mt-0.5" />
-                  Apariencia
-                </button>
-              </nav>
             </div>
 
             <div className="flex items-center space-x-2">
               <button
                 onClick={toggleDarkMode}
-                className="p-2 rounded-full text-gray-700 dark:text-gray-300 hover:bg-gray-200/60 dark:hover:bg-gray-700/60 transition-colors duration-200"
+                className="p-2 rounded-full text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 transition-colors duration-200"
                 aria-label={isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'}
                 title={isDarkMode ? 'Light Mode' : 'Dark Mode'}
               >
                 {isDarkMode ? (
                   <FiSun className="w-5 h-5 text-yellow-400" />
                 ) : (
-                  <FiMoon className="w-5 h-5 text-gray-600" />
+                  <FiMoon className="w-5 h-5 text-brand-blue" />
                 )}
               </button>
 
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="md:hidden p-2 rounded-md text-gray-700 dark:text-gray-300 hover:bg-gray-200/60 dark:hover:bg-gray-700/60 focus:outline-none"
+                className="md:hidden p-2 rounded-md text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 focus:outline-none"
                 aria-expanded="false"
               >
                 <span className="sr-only">Open main menu</span>
@@ -590,20 +574,14 @@ function AppModern() {
         {mobileMenuOpen && (
           <div className="md:hidden border-t border-gray-200 dark:border-gray-700">
             <div className="pt-2 pb-3 space-y-1">
-              <button
-                onClick={() => {
-                  setAppearancePanelOpen(!appearancePanelOpen);
-                  setMobileMenuOpen(false);
-                }}
-                className={`block w-full text-left px-4 py-2 text-base font-medium ${
-                  appearancePanelOpen
-                    ? 'bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300'
-                    : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50'
-                }`}
+              <a
+                href="#appearance"
+                onClick={() => setMobileMenuOpen(false)}
+                className="block w-full text-left px-4 py-2 text-base font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50"
               >
                 <FiEye className="inline mr-2 -mt-0.5" />
                 Apariencia
-              </button>
+              </a>
             </div>
           </div>
         )}
@@ -635,7 +613,7 @@ function AppModern() {
                     onClick={() => setType(item.type as QRType)}
                     className={`flex flex-col items-center justify-center p-3 rounded-md transition-colors ${
                       type === item.type
-                        ? 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-300'
+                        ? 'bg-brand-green/10 text-brand-green-dark dark:bg-brand-green/20 dark:text-brand-green'
                         : 'text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700/50'
                     }`}
                   >
@@ -674,7 +652,7 @@ function AppModern() {
                           type="url"
                           id="url"
                           name="url"
-                          className="block w-full pl-10 pr-3 py-2.5 border border-gray-300 rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                          className="block w-full pl-10 pr-3 py-2.5 border border-gray-300 rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-cyan focus:border-transparent"
                           placeholder="https://ejemplo.com"
                           value={formData.url}
                           onChange={handleInputChange}
@@ -695,7 +673,7 @@ function AppModern() {
                         id="text"
                         name="text"
                         rows={4}
-                        className="block w-full px-3 py-2.5 border border-gray-300 rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                        className="block w-full px-3 py-2.5 border border-gray-300 rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-cyan focus:border-transparent"
                         placeholder="Escribe tu texto aquí..."
                         value={formData.text}
                         onChange={handleInputChange}
@@ -718,7 +696,7 @@ function AppModern() {
                           </div>
                           <input
                           name="firstName"
-                            className="block w-full pl-10 pr-3 py-2.5 border border-gray-300 rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-150 ease-in-out"
+                            className="block w-full pl-10 pr-3 py-2.5 border border-gray-300 rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-cyan focus:border-transparent transition duration-150 ease-in-out"
                             placeholder="John"
                             value={formData.firstName}
                             onChange={handleInputChange}
@@ -732,7 +710,7 @@ function AppModern() {
                             <FiUser className="h-5 w-5 text-gray-400" />
                           </div>
                           <input
-                            className="block w-full pl-10 pr-3 py-2.5 border border-gray-300 rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-150 ease-in-out"
+                            className="block w-full pl-10 pr-3 py-2.5 border border-gray-300 rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-cyan focus:border-transparent transition duration-150 ease-in-out"
                             placeholder="Doe"
                             value={formData.lastName}
                             onChange={handleInputChange}
@@ -748,7 +726,7 @@ function AppModern() {
                           <input
                             type="tel"
                             name="phone"
-                            className="block w-full pl-10 pr-3 py-2.5 border border-gray-300 rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-150 ease-in-out"
+                            className="block w-full pl-10 pr-3 py-2.5 border border-gray-300 rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-cyan focus:border-transparent transition duration-150 ease-in-out"
                             placeholder="+1 (555) 000-0000"
                             value={formData.phone}
                             onChange={handleInputChange}
@@ -763,7 +741,7 @@ function AppModern() {
                           </div>
                           <input
                             type="email"
-                            className="block w-full pl-10 pr-3 py-2.5 border border-gray-300 rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-150 ease-in-out"
+                            className="block w-full pl-10 pr-3 py-2.5 border border-gray-300 rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-cyan focus:border-transparent transition duration-150 ease-in-out"
                             placeholder="john@example.com"
                             name="email"
                             value={formData.email}
@@ -778,7 +756,7 @@ function AppModern() {
                             <FiBriefcase className="h-5 w-5 text-gray-400" />
                           </div>
                           <input
-                            className="block w-full pl-10 pr-3 py-2.5 border border-gray-300 rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-150 ease-in-out"
+                            className="block w-full pl-10 pr-3 py-2.5 border border-gray-300 rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-cyan focus:border-transparent transition duration-150 ease-in-out"
                             placeholder="Company Name"
                             value={formData.org}
                             onChange={handleInputChange}
@@ -792,7 +770,7 @@ function AppModern() {
                             <FiAward className="h-5 w-5 text-gray-400" />
                           </div>
                           <input
-                            className="block w-full pl-10 pr-3 py-2.5 border border-gray-300 rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-150 ease-in-out"
+                            className="block w-full pl-10 pr-3 py-2.5 border border-gray-300 rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-cyan focus:border-transparent transition duration-150 ease-in-out"
                             placeholder="Job Title"
                             value={formData.title}
                             onChange={handleInputChange}
@@ -807,7 +785,7 @@ function AppModern() {
                           </div>
                           <input
                             type="url"
-                            className="block w-full pl-10 pr-3 py-2.5 border border-gray-300 rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-150 ease-in-out"
+                            className="block w-full pl-10 pr-3 py-2.5 border border-gray-300 rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-cyan focus:border-transparent transition duration-150 ease-in-out"
                             placeholder="https://example.com"
                             value={formData.url}
                             onChange={handleInputChange}
@@ -821,7 +799,7 @@ function AppModern() {
                             <FiHome className="h-5 w-5 text-gray-400" />
                           </div>
                           <input
-                            className="block w-full pl-10 pr-3 py-2.5 border border-gray-300 rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-150 ease-in-out"
+                            className="block w-full pl-10 pr-3 py-2.5 border border-gray-300 rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-cyan focus:border-transparent transition duration-150 ease-in-out"
                             placeholder="123 Main St, City, Country"
                             name="address"
                             value={formData.address}
@@ -846,7 +824,7 @@ function AppModern() {
                           <input
                             type="text"
                             name="ssid"
-                            className="block w-full pl-10 pr-3 py-2.5 border border-gray-300 rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                            className="block w-full pl-10 pr-3 py-2.5 border border-gray-300 rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-cyan focus:border-transparent"
                             placeholder="MiRedWiFi"
                             value={formData.ssid || ''}
                             onChange={handleInputChange}
@@ -863,7 +841,7 @@ function AppModern() {
                           <input
                             type="password"
                             name="password"
-                            className="block w-full pl-10 pr-3 py-2.5 border border-gray-300 rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                            className="block w-full pl-10 pr-3 py-2.5 border border-gray-300 rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-cyan focus:border-transparent"
                             placeholder="••••••••"
                             value={formData.password || ''}
                             onChange={handleInputChange}
@@ -874,7 +852,7 @@ function AppModern() {
                         <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Tipo de seguridad</label>
                         <select
                           name="encryption"
-                          className="block w-full pl-3 pr-10 py-2.5 border border-gray-300 rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                          className="block w-full pl-3 pr-10 py-2.5 border border-gray-300 rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-cyan focus:border-transparent"
                           value={formData.encryption || 'WPA'}
                           onChange={handleInputChange}
                         >
@@ -888,7 +866,7 @@ function AppModern() {
                           <input
                             type="checkbox"
                             name="hidden"
-                            className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded dark:bg-gray-700 dark:border-gray-600"
+                            className="h-4 w-4 text-brand-green focus:ring-brand-blue border-gray-300 rounded dark:bg-gray-700 dark:border-gray-600"
                             checked={formData.hidden || false}
                             onChange={(e) => setFormData({...formData, hidden: e.target.checked})}
                           />
@@ -912,7 +890,7 @@ function AppModern() {
                           <input
                             type="email"
                             name="email"
-                            className="block w-full pl-10 pr-3 py-2.5 border border-gray-300 rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                            className="block w-full pl-10 pr-3 py-2.5 border border-gray-300 rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-cyan focus:border-transparent"
                             placeholder="ejemplo@dominio.com"
                             value={formData.email || ''}
                             onChange={handleInputChange}
@@ -925,7 +903,7 @@ function AppModern() {
                         <input
                           type="text"
                           name="subject"
-                          className="block w-full px-3 py-2.5 border border-gray-300 rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                          className="block w-full px-3 py-2.5 border border-gray-300 rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-cyan focus:border-transparent"
                           placeholder="Asunto del correo"
                           value={formData.subject || ''}
                           onChange={handleInputChange}
@@ -936,7 +914,7 @@ function AppModern() {
                         <textarea
                           name="body"
                           rows={4}
-                          className="block w-full px-3 py-2.5 border border-gray-300 rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                          className="block w-full px-3 py-2.5 border border-gray-300 rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-cyan focus:border-transparent"
                           placeholder="Escribe tu mensaje aquí..."
                           value={formData.body || ''}
                           onChange={handleInputChange}
@@ -959,7 +937,7 @@ function AppModern() {
                           <input
                             type="tel"
                             name="phone"
-                            className="block w-full pl-10 pr-3 py-2.5 border border-gray-300 rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                            className="block w-full pl-10 pr-3 py-2.5 border border-gray-300 rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-cyan focus:border-transparent"
                             placeholder="+1234567890"
                             value={formData.phone || ''}
                             onChange={handleInputChange}
@@ -976,7 +954,7 @@ function AppModern() {
                           <textarea
                             name="message"
                             rows={4}
-                            className="block w-full pl-10 pr-3 py-2.5 border border-gray-300 rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                            className="block w-full pl-10 pr-3 py-2.5 border border-gray-300 rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-cyan focus:border-transparent"
                             placeholder="Escribe tu mensaje SMS aquí..."
                             value={formData.message || ''}
                             onChange={handleInputChange}
@@ -999,7 +977,7 @@ function AppModern() {
                             type="number"
                             step="0.000001"
                             name="latitude"
-                            className="block w-full px-3 py-2.5 border border-gray-300 rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                            className="block w-full px-3 py-2.5 border border-gray-300 rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-cyan focus:border-transparent"
                             placeholder="40.7128"
                             value={formData.latitude || ''}
                             onChange={handleInputChange}
@@ -1014,7 +992,7 @@ function AppModern() {
                             type="number"
                             step="0.000001"
                             name="longitude"
-                            className="block w-full px-3 py-2.5 border border-gray-300 rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                            className="block w-full px-3 py-2.5 border border-gray-300 rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-cyan focus:border-transparent"
                             placeholder="-74.0060"
                             value={formData.longitude || ''}
                             onChange={handleInputChange}
@@ -1031,7 +1009,7 @@ function AppModern() {
                           <input
                             type="text"
                             name="locationTitle"
-                            className="block w-full pl-10 pr-3 py-2.5 border border-gray-300 rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                            className="block w-full pl-10 pr-3 py-2.5 border border-gray-300 rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-cyan focus:border-transparent"
                             placeholder="Mi ubicación"
                             value={formData.locationTitle || ''}
                             onChange={handleInputChange}
@@ -1044,7 +1022,7 @@ function AppModern() {
                           <input
                             type="number"
                             name="altitude"
-                            className="block w-full px-3 py-2.5 border border-gray-300 rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                            className="block w-full px-3 py-2.5 border border-gray-300 rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-cyan focus:border-transparent"
                             placeholder="Altura en metros"
                             value={formData.altitude || ''}
                             onChange={handleInputChange}
@@ -1055,6 +1033,148 @@ function AppModern() {
                   </div>
                 )}
               </div>
+            </div>
+            {/* Appearance section - QR style options */}
+            <div id="appearance" className="scroll-mt-24 bg-white dark:bg-gray-800 rounded-lg shadow-lg overflow-hidden">
+                <div className="p-4 border-b border-gray-200 dark:border-gray-700">
+                  <h2 className="text-lg font-medium text-gray-900 dark:text-white">
+                    <FiEye className="inline mr-2 -mt-0.5" />
+                    Personalizar apariencia
+                  </h2>
+                  <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
+                    Ajusta los colores, el tamaño, los estilos y el logo de tu código QR.
+                  </p>
+                </div>
+
+                <div className="p-4 space-y-6">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div>
+                      <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Color del código</h3>
+                      <div className="flex items-center space-x-4">
+                        <div>
+                          <label className="block text-xs text-gray-500 dark:text-gray-400 mb-1">Color</label>
+                          <input
+                            type="color"
+                            value={qrAppearance.fgColor}
+                            onChange={(e) => handleAppearanceChange({ fgColor: e.target.value })}
+                            className="h-8 w-8 rounded border border-gray-300"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-xs text-gray-500 dark:text-gray-400 mb-1">Fondo</label>
+                          <input
+                            type="color"
+                            value={qrAppearance.bgColor}
+                            onChange={(e) => handleAppearanceChange({ bgColor: e.target.value })}
+                            className="h-8 w-8 rounded border border-gray-300"
+                          />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Tamaño</h3>
+                      <div className="flex items-center space-x-4">
+                        <input
+                          type="range"
+                          min="100"
+                          max="500"
+                          step="10"
+                          value={qrAppearance.size}
+                          onChange={(e) => handleAppearanceChange({ size: parseInt(e.target.value) })}
+                          className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer dark:bg-gray-700"
+                        />
+                        <span className="text-sm text-gray-500 dark:text-gray-400 w-12 text-right">
+                          {qrAppearance.size}px
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Estilo de puntos</h3>
+                    <div className="grid grid-cols-3 gap-2">
+                      {['square', 'dots', 'rounded', 'classy', 'classy-rounded', 'extra-rounded'].map((style) => (
+                        <button
+                          key={style}
+                          type="button"
+                          onClick={() => handleAppearanceChange({ dotType: style as any })}
+                          className={`p-2 text-xs rounded border ${
+                            qrAppearance.dotType === style
+                              ? 'border-brand-green bg-brand-green/10 dark:bg-brand-green/20 text-brand-green-dark dark:text-brand-green'
+                              : 'border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700/50'
+                          }`}
+                        >
+                          {style}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div>
+                    <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Estilo de esquinas exteriores</h3>
+                    <div className="grid grid-cols-3 gap-2">
+                      {['square', 'dot', 'extra-rounded'].map((style) => (
+                        <button
+                          key={style}
+                          type="button"
+                          onClick={() => handleAppearanceChange({ cornerSquareType: style as any })}
+                          className={`p-2 text-xs rounded border ${
+                            qrAppearance.cornerSquareType === style
+                              ? 'border-brand-green bg-brand-green/10 dark:bg-brand-green/20 text-brand-green-dark dark:text-brand-green'
+                              : 'border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700/50'
+                          }`}
+                        >
+                          {style}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div>
+                    <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Estilo de puntos de esquina</h3>
+                    <div className="grid grid-cols-3 gap-2">
+                      {['square', 'dot', 'extra-rounded'].map((style) => (
+                        <button
+                          key={style}
+                          type="button"
+                          onClick={() => handleAppearanceChange({ cornerDotType: style as any })}
+                          className={`p-2 text-xs rounded border ${
+                            qrAppearance.cornerDotType === style
+                              ? 'border-brand-green bg-brand-green/10 dark:bg-brand-green/20 text-brand-green-dark dark:text-brand-green'
+                              : 'border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700/50'
+                          }`}
+                        >
+                          {style}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div>
+                    <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Logo</h3>
+                    <div className="mt-1 flex items-center">
+                      <label className="cursor-pointer bg-white dark:bg-gray-700 py-2 px-3 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm text-sm leading-4 font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-cyan">
+                        Seleccionar imagen
+                        <input
+                          type="file"
+                          accept="image/*"
+                          onChange={handleLogoUpload}
+                          className="hidden"
+                        />
+                      </label>
+                      {qrAppearance.logoDataUrl && (
+                        <button
+                          type="button"
+                          onClick={() => handleAppearanceChange({ logoDataUrl: '' })}
+                          className="ml-2 text-red-600 hover:text-red-800 dark:text-red-400 dark:hover:text-red-300 text-sm"
+                        >
+                          Eliminar logo
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                </div>
             </div>
           </div>
 
@@ -1101,7 +1221,7 @@ function AppModern() {
                           key={format}
                           type="button"
                           onClick={() => handleDownload(format.toLowerCase())}
-                          className="inline-flex items-center justify-center px-3 py-2 border border-gray-300 dark:border-gray-600 text-sm font-medium rounded-md text-gray-700 dark:text-gray-200 bg-white dark:bg-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
+                          className="inline-flex items-center justify-center px-3 py-2 border border-gray-300 dark:border-gray-600 text-sm font-medium rounded-md text-gray-700 dark:text-gray-200 bg-white dark:bg-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-cyan"
                         >
                           <FiDownload className="mr-2 h-4 w-4" />
                           {format}
@@ -1112,7 +1232,7 @@ function AppModern() {
 
                   <div className="mt-6 w-full">
                     <p className="text-sm text-gray-500 dark:text-gray-400 text-center">
-                      Usa el botón <strong>Apariencia</strong> en la barra superior para personalizar el código QR.
+                      Personaliza los colores, el estilo y el logo del código QR.
                     </p>
                   </div>
                 </div>
@@ -1176,151 +1296,6 @@ function AppModern() {
             )}
         </div>
       </main>
-
-      {/* Panel de personalización de apariencia */}
-      <div className={`fixed inset-y-0 left-0 w-full sm:w-96 bg-white dark:bg-gray-800 shadow-xl transform transition-transform duration-300 ease-in-out z-40 ${
-        appearancePanelOpen ? 'translate-x-0 dark:shadow-[0_4px_15px_rgba(255,255,255,0.3)] ' : '-translate-x-full'
-      }`}>
-        <div className="h-full flex flex-col">
-          <div className="px-4 py-5 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between">
-            <h2 className="text-lg font-medium text-gray-900 dark:text-white">Personalizar apariencia</h2>
-            <button
-              onClick={() => setAppearancePanelOpen(false)}
-              className="text-gray-400 hover:text-gray-500 dark:hover:text-gray-300"
-            >
-              <FiX className="h-6 w-6" />
-            </button>
-          </div>
-
-          <div className="flex-1 overflow-y-auto p-4 space-y-6">
-            <div>
-              <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Color del código</h3>
-              <div className="flex items-center space-x-4">
-                <div>
-                  <label className="block text-xs text-gray-500 dark:text-gray-400 mb-1">Color</label>
-                  <input
-                    type="color"
-                    value={qrAppearance.fgColor}
-                    onChange={(e) => handleAppearanceChange({ fgColor: e.target.value })}
-                    className="h-8 w-8 rounded border border-gray-300"
-                  />
-                </div>
-                <div className="flex-1">
-                  <label className="block text-xs text-gray-500 dark:text-gray-400 mb-1">Fondo</label>
-                  <input
-                    type="color"
-                    value={qrAppearance.bgColor}
-                    onChange={(e) => handleAppearanceChange({ bgColor: e.target.value })}
-                    className="h-8 w-8 rounded border border-gray-300"
-                  />
-                </div>
-              </div>
-            </div>
-
-            <div>
-              <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Tamaño</h3>
-              <div className="flex items-center space-x-4">
-                <input
-                  type="range"
-                  min="100"
-                  max="500"
-                  step="10"
-                  value={qrAppearance.size}
-                  onChange={(e) => handleAppearanceChange({ size: parseInt(e.target.value) })}
-                  className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer dark:bg-gray-700"
-                />
-                <span className="text-sm text-gray-500 dark:text-gray-400 w-12 text-right">
-                  {qrAppearance.size}px
-                </span>
-              </div>
-            </div>
-
-            <div>
-              <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Estilo de puntos</h3>
-              <div className="grid grid-cols-3 gap-2">
-                {['square', 'dots', 'rounded', 'classy', 'classy-rounded', 'extra-rounded'].map((style) => (
-                  <button
-                    key={style}
-                    type="button"
-                    onClick={() => handleAppearanceChange({ dotType: style as any })}
-                    className={`p-2 text-xs rounded border ${
-                      qrAppearance.dotType === style
-                        ? 'border-indigo-500 bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300'
-                        : 'border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700/50'
-                    }`}
-                  >
-                    {style}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div>
-              <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Estilo de esquinas exteriores</h3>
-              <div className="grid grid-cols-3 gap-2">
-                {['square', 'dot', 'extra-rounded'].map((style) => (
-                  <button
-                    key={style}
-                    type="button"
-                    onClick={() => handleAppearanceChange({ cornerSquareType: style as any })}
-                    className={`p-2 text-xs rounded border ${
-                      qrAppearance.cornerSquareType === style
-                        ? 'border-indigo-500 bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300'
-                        : 'border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700/50'
-                    }`}
-                  >
-                    {style}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div>
-              <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Estilo de puntos de esquina</h3>
-              <div className="grid grid-cols-3 gap-2">
-                {['square', 'dot', 'extra-rounded'].map((style) => (
-                  <button
-                    key={style}
-                    type="button"
-                    onClick={() => handleAppearanceChange({ cornerDotType: style as any })}
-                    className={`p-2 text-xs rounded border ${
-                      qrAppearance.cornerDotType === style
-                        ? 'border-indigo-500 bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300'
-                        : 'border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700/50'
-                    }`}
-                  >
-                    {style}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div>
-              <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Logo</h3>
-              <div className="mt-1 flex items-center">
-                <label className="cursor-pointer bg-white dark:bg-gray-700 py-2 px-3 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm text-sm leading-4 font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
-                  Seleccionar imagen
-                  <input
-                    type="file"
-                    accept="image/*"
-                    onChange={handleLogoUpload}
-                    className="hidden"
-                  />
-                </label>
-                {qrAppearance.logoDataUrl && (
-                  <button
-                    type="button"
-                    onClick={() => handleAppearanceChange({ logoDataUrl: '' })}
-                    className="ml-2 text-red-600 hover:text-red-800 dark:text-red-400 dark:hover:text-red-300 text-sm"
-                  >
-                    Eliminar logo
-                  </button>
-                )}
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
 
 
       {/* Image Cropper Modal */}

@@ -30,29 +30,25 @@ Una aplicación moderna para generar códigos QR personalizables con soporte par
 - [TypeScript](https://www.typescriptlang.org/) - JavaScript tipado para mayor robustez
 - [Vite](https://vitejs.dev/) - Herramienta de construcción y desarrollo
 - [Tailwind CSS](https://tailwindcss.com/) - Framework de utilidades CSS
-- [react-qr-code](https://www.npmjs.com/package/react-qr-code) - Generación de códigos QR
+- [qr-code-styling](https://www.npmjs.com/package/qr-code-styling) - Generación y personalización de códigos QR
 - [react-icons](https://react-icons.github.io/react-icons/) - Iconos populares en forma de componentes React
 
 ## Instalación
 
 1. Clona el repositorio:
    ```bash
-   git clone https://github.com/tuusuario/qr-generator.git
-   cd qr-generator
+   git clone https://github.com/draexx/qr-generator-app.git
+   cd qr-generator-app
    ```
 
 2. Instala las dependencias:
    ```bash
-   npm install
-   # o
-   yarn
+   pnpm install
    ```
 
 3. Inicia el servidor de desarrollo:
    ```bash
-   npm run dev
-   # o
-   yarn dev
+   pnpm dev
    ```
 
 4. Abre [http://localhost:5173](http://localhost:5173) en tu navegador.
@@ -61,7 +57,7 @@ Una aplicación moderna para generar códigos QR personalizables con soporte par
 
 1. Selecciona el tipo de código QR que deseas generar
 2. Completa los campos del formulario según el tipo seleccionado
-3. Personaliza la apariencia usando el panel de personalización
+3. Personaliza la apariencia en la sección **Apariencia** de la página principal
 4. Descarga tu código QR en el formato que prefieras
 
 ## Construcción para producción
@@ -69,9 +65,8 @@ Una aplicación moderna para generar códigos QR personalizables con soporte par
 Para crear una versión optimizada para producción:
 
 ```bash
-npm run build
-# o
-yarn build
+pnpm build
+```
 
 Los archivos de producción se generarán en la carpeta `dist`.
 

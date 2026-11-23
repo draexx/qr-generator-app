@@ -27,7 +27,7 @@ export const BaseQRType: React.FC<BaseQRTypeProps> = ({
   return (
     <div className="space-y-4">
       {React.Children.map(children, (child) => {
-        if (React.isValidElement(child)) {
+        if (React.isValidElement<Record<string, any>>(child)) {
           const childProps = {
             onChange: handleChange,
             value: values[child.props.name] ?? '',
