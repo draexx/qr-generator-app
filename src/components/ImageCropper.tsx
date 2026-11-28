@@ -176,7 +176,7 @@ export const ImageCropper: React.FC<ImageCropperProps> = ({
             <button
               type="button"
               onClick={handleCropComplete}
-              className="px-4 py-2 border border-transparent rounded-md shadow-sm text-gray-900 dark:text-gray-900 font-medium bg-brand-green hover:bg-brand-green-hover focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-blue"
+              className="px-4 py-2 border border-transparent rounded-md shadow-sm text-gray-900 font-medium bg-brand-orange hover:bg-orange-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-blue"
             >
               Aplicar recorte
             </button>

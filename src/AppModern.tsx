@@ -22,7 +22,6 @@ import {
   FiSun,
   FiMoon,
   FiEye,
-  FiCode
 } from 'react-icons/fi';
 
 // Cargar componentes dinámicamente
@@ -512,16 +511,24 @@ function AppModern() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 dark:from-brand-navy dark:to-brand-navy text-slate-900 dark:text-slate-100 transition-colors duration-200">
       {/* Header */}
-      <header className="bg-white/80 dark:bg-gray-800/95 backdrop-blur-md shadow-sm sticky top-0 z-10 border-b border-gray-200 dark:border-gray-700">
+      <header className="sticky top-0 z-10 border-b border-brand-border bg-brand-navy text-white shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
-            <div className="flex items-center">
-              <div className="flex-shrink-0 flex items-center">
-                <div className="h-8 w-8 rounded-md bg-gradient-to-r from-brand-blue to-brand-green flex items-center justify-center">
-                  <FiCode className="h-5 w-5 text-white" />
-                </div>
-                <span className="ml-2 text-xl font-bold bg-gradient-to-r from-brand-blue to-brand-green bg-clip-text text-transparent">
-                  QR Generator
+            <div className="flex items-center gap-3">
+              <div className="flex h-10 w-14 items-center justify-center rounded bg-brand-navy">
+                <img
+                  src="/pc-monogram-white.svg"
+                  alt=""
+                  className="h-full w-full object-contain"
+                  aria-hidden="true"
+                />
+              </div>
+              <div className="flex flex-col leading-tight">
+                <span className="font-display text-sm font-bold tracking-[0.16em] text-white">
+                  PEDRO CARRANZA
+                </span>
+                <span className="mt-1 font-display text-[9px] font-semibold tracking-[0.2em] text-brand-blue">
+                  SOFTWARE STRATEGIST
                 </span>
               </div>
             </div>
@@ -529,12 +536,12 @@ function AppModern() {
             <div className="flex items-center space-x-2">
               <button
                 onClick={toggleDarkMode}
-                className="p-2 rounded-full text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 transition-colors duration-200"
-                aria-label={isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'}
-                title={isDarkMode ? 'Light Mode' : 'Dark Mode'}
+                className="p-2 rounded-full text-white hover:bg-white/10 transition-colors duration-200"
+                aria-label={isDarkMode ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
+                title={isDarkMode ? 'Modo claro' : 'Modo oscuro'}
               >
                 {isDarkMode ? (
-                  <FiSun className="w-5 h-5 text-yellow-400" />
+                  <FiSun className="w-5 h-5 text-brand-orange" />
                 ) : (
                   <FiMoon className="w-5 h-5 text-brand-blue" />
                 )}
@@ -542,10 +549,12 @@ function AppModern() {
 
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="md:hidden p-2 rounded-md text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 focus:outline-none"
-                aria-expanded="false"
+                className="md:hidden p-2 rounded-md text-white hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
+                aria-expanded={mobileMenuOpen}
+                aria-controls="mobile-menu"
+                aria-label={mobileMenuOpen ? 'Cerrar menú' : 'Abrir menú'}
               >
-                <span className="sr-only">Open main menu</span>
+                <span className="sr-only">{mobileMenuOpen ? 'Cerrar menú' : 'Abrir menú'}</span>
                 {mobileMenuOpen ? (
                   <FiX className="block h-5 w-5" />
                 ) : (
@@ -572,12 +581,12 @@ function AppModern() {
 
         {/* Mobile menu */}
         {mobileMenuOpen && (
-          <div className="md:hidden border-t border-gray-200 dark:border-gray-700">
+          <div id="mobile-menu" className="md:hidden border-t border-brand-border bg-brand-navy">
             <div className="pt-2 pb-3 space-y-1">
               <a
                 href="#appearance"
                 onClick={() => setMobileMenuOpen(false)}
-                className="block w-full text-left px-4 py-2 text-base font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50"
+                className="block w-full text-left px-4 py-2 text-base font-medium text-white hover:bg-white/10"
               >
                 <FiEye className="inline mr-2 -mt-0.5" />
                 Apariencia
@@ -611,9 +620,10 @@ function AppModern() {
                     key={item.type}
                     type="button"
                     onClick={() => setType(item.type as QRType)}
+                    aria-pressed={type === item.type}
                     className={`flex flex-col items-center justify-center p-3 rounded-md transition-colors ${
                       type === item.type
-                        ? 'bg-brand-green/10 text-brand-green-dark dark:bg-brand-green/20 dark:text-brand-green'
+                        ? 'bg-brand-blue/10 text-sky-700 dark:bg-brand-blue/20 dark:text-sky-300'
                         : 'text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700/50'
                     }`}
                   >
@@ -689,36 +699,36 @@ function AppModern() {
                     <h3 className="text-md font-medium text-gray-700 dark:text-gray-300">Información de Contacto</h3>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div className="space-y-1">
-                        <label className="block text-sm font-medium text-gray-700">First Name</label>
+                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Nombre</label>
                         <div className="relative">
                           <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                             <FiUser className="h-5 w-5 text-gray-400" />
                           </div>
                           <input
-                          name="firstName"
+                            name="firstName"
                             className="block w-full pl-10 pr-3 py-2.5 border border-gray-300 rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-cyan focus:border-transparent transition duration-150 ease-in-out"
-                            placeholder="John"
+                            placeholder="Juan"
                             value={formData.firstName}
                             onChange={handleInputChange}
                           />
                         </div>
                       </div>
                       <div className="space-y-1">
-                        <label className="block text-sm font-medium text-gray-700">Last Name</label>
+                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Apellido</label>
                         <div className="relative">
                           <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                             <FiUser className="h-5 w-5 text-gray-400" />
                           </div>
                           <input
                             className="block w-full pl-10 pr-3 py-2.5 border border-gray-300 rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-cyan focus:border-transparent transition duration-150 ease-in-out"
-                            placeholder="Doe"
+                            placeholder="Pérez"
                             value={formData.lastName}
                             onChange={handleInputChange}
                           />
                         </div>
                       </div>
                       <div className="space-y-1">
-                        <label className="block text-sm font-medium text-gray-700">Phone</label>
+                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Teléfono</label>
                         <div className="relative">
                           <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                             <FiPhone className="h-5 w-5 text-gray-400" />
@@ -734,7 +744,7 @@ function AppModern() {
                         </div>
                       </div>
                       <div className="space-y-1">
-                        <label className="block text-sm font-medium text-gray-700">Email</label>
+                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Correo electrónico</label>
                         <div className="relative">
                           <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                             <FiMail className="h-5 w-5 text-gray-400" />
@@ -742,7 +752,7 @@ function AppModern() {
                           <input
                             type="email"
                             className="block w-full pl-10 pr-3 py-2.5 border border-gray-300 rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-cyan focus:border-transparent transition duration-150 ease-in-out"
-                            placeholder="john@example.com"
+                            placeholder="juan@ejemplo.com"
                             name="email"
                             value={formData.email}
                             onChange={handleInputChange}
@@ -750,35 +760,35 @@ function AppModern() {
                         </div>
                       </div>
                       <div className="space-y-1">
-                        <label className="block text-sm font-medium text-gray-700">Company</label>
+                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Empresa</label>
                         <div className="relative">
                           <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                             <FiBriefcase className="h-5 w-5 text-gray-400" />
                           </div>
                           <input
                             className="block w-full pl-10 pr-3 py-2.5 border border-gray-300 rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-cyan focus:border-transparent transition duration-150 ease-in-out"
-                            placeholder="Company Name"
+                            placeholder="Nombre de la empresa"
                             value={formData.org}
                             onChange={handleInputChange}
                           />
                         </div>
                       </div>
                       <div className="space-y-1">
-                        <label className="block text-sm font-medium text-gray-700">Job Title</label>
+                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Cargo</label>
                         <div className="relative">
                           <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                             <FiAward className="h-5 w-5 text-gray-400" />
                           </div>
                           <input
                             className="block w-full pl-10 pr-3 py-2.5 border border-gray-300 rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-cyan focus:border-transparent transition duration-150 ease-in-out"
-                            placeholder="Job Title"
+                            placeholder="Cargo"
                             value={formData.title}
                             onChange={handleInputChange}
                           />
                         </div>
                       </div>
                       <div className="space-y-1">
-                        <label className="block text-sm font-medium text-gray-700">Website</label>
+                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Sitio web</label>
                         <div className="relative">
                           <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                             <FiGlobe className="h-5 w-5 text-gray-400" />
@@ -786,21 +796,21 @@ function AppModern() {
                           <input
                             type="url"
                             className="block w-full pl-10 pr-3 py-2.5 border border-gray-300 rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-cyan focus:border-transparent transition duration-150 ease-in-out"
-                            placeholder="https://example.com"
+                            placeholder="https://ejemplo.com"
                             value={formData.url}
                             onChange={handleInputChange}
                           />
                         </div>
                       </div>
                       <div className="space-y-1">
-                        <label className="block text-sm font-medium text-gray-700">Address</label>
+                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Dirección</label>
                         <div className="relative">
                           <div className="absolute top-3 left-3">
                             <FiHome className="h-5 w-5 text-gray-400" />
                           </div>
                           <input
                             className="block w-full pl-10 pr-3 py-2.5 border border-gray-300 rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-cyan focus:border-transparent transition duration-150 ease-in-out"
-                            placeholder="123 Main St, City, Country"
+                            placeholder="Calle, ciudad, país"
                             name="address"
                             value={formData.address}
                             onChange={handleInputChange}
@@ -866,7 +876,7 @@ function AppModern() {
                           <input
                             type="checkbox"
                             name="hidden"
-                            className="h-4 w-4 text-brand-green focus:ring-brand-blue border-gray-300 rounded dark:bg-gray-700 dark:border-gray-600"
+                            className="h-4 w-4 text-brand-blue focus:ring-brand-blue border-gray-300 rounded dark:bg-gray-700 dark:border-gray-600"
                             checked={formData.hidden || false}
                             onChange={(e) => setFormData({...formData, hidden: e.target.checked})}
                           />
@@ -1034,148 +1044,6 @@ function AppModern() {
                 )}
               </div>
             </div>
-            {/* Appearance section - QR style options */}
-            <div id="appearance" className="scroll-mt-24 bg-white dark:bg-gray-800 rounded-lg shadow-lg overflow-hidden">
-                <div className="p-4 border-b border-gray-200 dark:border-gray-700">
-                  <h2 className="text-lg font-medium text-gray-900 dark:text-white">
-                    <FiEye className="inline mr-2 -mt-0.5" />
-                    Personalizar apariencia
-                  </h2>
-                  <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
-                    Ajusta los colores, el tamaño, los estilos y el logo de tu código QR.
-                  </p>
-                </div>
-
-                <div className="p-4 space-y-6">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                    <div>
-                      <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Color del código</h3>
-                      <div className="flex items-center space-x-4">
-                        <div>
-                          <label className="block text-xs text-gray-500 dark:text-gray-400 mb-1">Color</label>
-                          <input
-                            type="color"
-                            value={qrAppearance.fgColor}
-                            onChange={(e) => handleAppearanceChange({ fgColor: e.target.value })}
-                            className="h-8 w-8 rounded border border-gray-300"
-                          />
-                        </div>
-                        <div>
-                          <label className="block text-xs text-gray-500 dark:text-gray-400 mb-1">Fondo</label>
-                          <input
-                            type="color"
-                            value={qrAppearance.bgColor}
-                            onChange={(e) => handleAppearanceChange({ bgColor: e.target.value })}
-                            className="h-8 w-8 rounded border border-gray-300"
-                          />
-                        </div>
-                      </div>
-                    </div>
-
-                    <div>
-                      <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Tamaño</h3>
-                      <div className="flex items-center space-x-4">
-                        <input
-                          type="range"
-                          min="100"
-                          max="500"
-                          step="10"
-                          value={qrAppearance.size}
-                          onChange={(e) => handleAppearanceChange({ size: parseInt(e.target.value) })}
-                          className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer dark:bg-gray-700"
-                        />
-                        <span className="text-sm text-gray-500 dark:text-gray-400 w-12 text-right">
-                          {qrAppearance.size}px
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div>
-                    <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Estilo de puntos</h3>
-                    <div className="grid grid-cols-3 gap-2">
-                      {['square', 'dots', 'rounded', 'classy', 'classy-rounded', 'extra-rounded'].map((style) => (
-                        <button
-                          key={style}
-                          type="button"
-                          onClick={() => handleAppearanceChange({ dotType: style as any })}
-                          className={`p-2 text-xs rounded border ${
-                            qrAppearance.dotType === style
-                              ? 'border-brand-green bg-brand-green/10 dark:bg-brand-green/20 text-brand-green-dark dark:text-brand-green'
-                              : 'border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700/50'
-                          }`}
-                        >
-                          {style}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div>
-                    <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Estilo de esquinas exteriores</h3>
-                    <div className="grid grid-cols-3 gap-2">
-                      {['square', 'dot', 'extra-rounded'].map((style) => (
-                        <button
-                          key={style}
-                          type="button"
-                          onClick={() => handleAppearanceChange({ cornerSquareType: style as any })}
-                          className={`p-2 text-xs rounded border ${
-                            qrAppearance.cornerSquareType === style
-                              ? 'border-brand-green bg-brand-green/10 dark:bg-brand-green/20 text-brand-green-dark dark:text-brand-green'
-                              : 'border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700/50'
-                          }`}
-                        >
-                          {style}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div>
-                    <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Estilo de puntos de esquina</h3>
-                    <div className="grid grid-cols-3 gap-2">
-                      {['square', 'dot', 'extra-rounded'].map((style) => (
-                        <button
-                          key={style}
-                          type="button"
-                          onClick={() => handleAppearanceChange({ cornerDotType: style as any })}
-                          className={`p-2 text-xs rounded border ${
-                            qrAppearance.cornerDotType === style
-                              ? 'border-brand-green bg-brand-green/10 dark:bg-brand-green/20 text-brand-green-dark dark:text-brand-green'
-                              : 'border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700/50'
-                          }`}
-                        >
-                          {style}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div>
-                    <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Logo</h3>
-                    <div className="mt-1 flex items-center">
-                      <label className="cursor-pointer bg-white dark:bg-gray-700 py-2 px-3 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm text-sm leading-4 font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-cyan">
-                        Seleccionar imagen
-                        <input
-                          type="file"
-                          accept="image/*"
-                          onChange={handleLogoUpload}
-                          className="hidden"
-                        />
-                      </label>
-                      {qrAppearance.logoDataUrl && (
-                        <button
-                          type="button"
-                          onClick={() => handleAppearanceChange({ logoDataUrl: '' })}
-                          className="ml-2 text-red-600 hover:text-red-800 dark:text-red-400 dark:hover:text-red-300 text-sm"
-                        >
-                          Eliminar logo
-                        </button>
-                      )}
-                    </div>
-                  </div>
-                </div>
-            </div>
           </div>
 
           {/* Right sidebar - QR preview and download options */}
@@ -1203,7 +1071,7 @@ function AppModern() {
                   </div>
 
                   <div className="mt-4 text-center">
-                    <p className="text-sm text-gray-500 dark:text-gray-400 break-all max-w-xs">
+                    <p className="font-code text-sm text-gray-500 dark:text-gray-400 break-all max-w-xs">
                       {qrValue.length > 50 ? `${qrValue.substring(0, 50)}...` : qrValue}
                     </p>
                     <p className="text-xs text-gray-400 mt-1">
@@ -1240,9 +1108,155 @@ function AppModern() {
             </div>
           </div>
 
+          {/* Appearance section - QR style options */}
+          <div id="appearance" className="scroll-mt-24 bg-white dark:bg-gray-800 rounded-lg shadow-lg overflow-hidden lg:col-span-2">
+            <div className="p-4 border-b border-gray-200 dark:border-gray-700">
+              <h2 className="text-lg font-medium text-gray-900 dark:text-white">
+                <FiEye className="inline mr-2 -mt-0.5" />
+                Personalizar apariencia
+              </h2>
+              <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
+                Ajusta los colores, el tamaño, los estilos y el logo de tu código QR.
+              </p>
+            </div>
+
+            <div className="p-4 space-y-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div>
+                  <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Color del código</h3>
+                  <div className="flex items-center space-x-4">
+                    <div>
+                      <label className="block text-xs text-gray-500 dark:text-gray-400 mb-1">Color</label>
+                      <input
+                        type="color"
+                        value={qrAppearance.fgColor}
+                        onChange={(e) => handleAppearanceChange({ fgColor: e.target.value })}
+                        className="h-8 w-8 rounded border border-gray-300"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs text-gray-500 dark:text-gray-400 mb-1">Fondo</label>
+                      <input
+                        type="color"
+                        value={qrAppearance.bgColor}
+                        onChange={(e) => handleAppearanceChange({ bgColor: e.target.value })}
+                        className="h-8 w-8 rounded border border-gray-300"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Tamaño</h3>
+                  <div className="flex items-center space-x-4">
+                    <input
+                      type="range"
+                      min="100"
+                      max="500"
+                      step="10"
+                      value={qrAppearance.size}
+                      onChange={(e) => handleAppearanceChange({ size: parseInt(e.target.value) })}
+                      className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer dark:bg-gray-700"
+                    />
+                    <span className="text-sm text-gray-500 dark:text-gray-400 w-12 text-right">
+                      {qrAppearance.size}px
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Estilo de puntos</h3>
+                <div className="grid grid-cols-3 gap-2">
+                  {['square', 'dots', 'rounded', 'classy', 'classy-rounded', 'extra-rounded'].map((style) => (
+                    <button
+                      key={style}
+                      type="button"
+                      onClick={() => handleAppearanceChange({ dotType: style as any })}
+                      aria-pressed={qrAppearance.dotType === style}
+                      className={`p-2 text-xs rounded border ${
+                        qrAppearance.dotType === style
+                          ? 'border-brand-blue bg-brand-blue/10 text-sky-700 dark:bg-brand-blue/20 dark:text-sky-300'
+                          : 'border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700/50'
+                      }`}
+                    >
+                      {style}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Estilo de esquinas exteriores</h3>
+                <div className="grid grid-cols-3 gap-2">
+                  {['square', 'dot', 'extra-rounded'].map((style) => (
+                    <button
+                      key={style}
+                      type="button"
+                      onClick={() => handleAppearanceChange({ cornerSquareType: style as any })}
+                      aria-pressed={qrAppearance.cornerSquareType === style}
+                      className={`p-2 text-xs rounded border ${
+                        qrAppearance.cornerSquareType === style
+                          ? 'border-brand-blue bg-brand-blue/10 text-sky-700 dark:bg-brand-blue/20 dark:text-sky-300'
+                          : 'border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700/50'
+                      }`}
+                    >
+                      {style}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Estilo de puntos de esquina</h3>
+                <div className="grid grid-cols-3 gap-2">
+                  {['square', 'dot', 'extra-rounded'].map((style) => (
+                    <button
+                      key={style}
+                      type="button"
+                      onClick={() => handleAppearanceChange({ cornerDotType: style as any })}
+                      aria-pressed={qrAppearance.cornerDotType === style}
+                      className={`p-2 text-xs rounded border ${
+                        qrAppearance.cornerDotType === style
+                          ? 'border-brand-blue bg-brand-blue/10 text-sky-700 dark:bg-brand-blue/20 dark:text-sky-300'
+                          : 'border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700/50'
+                      }`}
+                    >
+                      {style}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Logo</h3>
+                <div className="mt-1 flex items-center">
+                  <label className="cursor-pointer bg-white dark:bg-gray-700 py-2 px-3 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm text-sm leading-4 font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-cyan">
+                    Seleccionar imagen
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={handleLogoUpload}
+                      className="hidden"
+                    />
+                  </label>
+                  {qrAppearance.logoDataUrl && (
+                    <button
+                      type="button"
+                      onClick={() => handleAppearanceChange({ logoDataUrl: '' })}
+                      className="ml-2 text-red-600 hover:text-red-800 dark:text-red-400 dark:hover:text-red-300 text-sm"
+                    >
+                      Eliminar logo
+                    </button>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+
             {/* History section */}
             {history.length > 0 && (
-              <div className="mt-6 bg-white dark:bg-gray-800 rounded-lg shadow-lg overflow-hidden">
+              <div className="mt-6 bg-white dark:bg-gray-800 rounded-lg shadow-lg overflow-hidden lg:col-span-3">
                 <div className="p-4 border-b border-gray-200 dark:border-gray-700 flex justify-between items-center">
                   <h3 className="text-lg font-medium text-gray-900 dark:text-white">Historial</h3>
                   <button
@@ -1284,6 +1298,7 @@ function AppModern() {
                             e.stopPropagation();
                             removeFromHistory(item.id);
                           }}
+                          aria-label="Eliminar del historial"
                           className="ml-auto text-gray-400 hover:text-red-500 dark:hover:text-red-400"
                         >
                           <FiX className="h-4 w-4" />
