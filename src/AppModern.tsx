@@ -511,7 +511,7 @@ function AppModern() {
   }, [handleAppearanceChange]);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 dark:from-brand-navy dark:to-brand-navy text-slate-900 dark:text-slate-100 transition-colors duration-200">
+    <div className="min-h-screen bg-slate-100 dark:bg-brand-navy text-slate-900 dark:text-slate-100 transition-colors duration-200">
       {/* Header */}
       <header className="sticky top-0 z-10 border-b border-brand-border bg-brand-navy text-white shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -526,16 +526,20 @@ function AppModern() {
                 />
               </div>
               <div className="flex flex-col leading-tight">
-                <span className="font-display text-sm font-bold tracking-[0.16em] text-white">
-                  PEDRO CARRANZA
+                <span className="font-display text-base font-black tracking-[0.1em] text-white">
+                  QRE
                 </span>
-                <span className="mt-1 font-display text-[9px] font-semibold tracking-[0.2em] text-brand-blue">
-                  SOFTWARE STRATEGIST
+                <span className="mt-1 font-display text-[9px] font-semibold uppercase tracking-[0.18em] text-slate-400">
+                  Quick Response Engine · The Lab
                 </span>
               </div>
             </div>
 
             <div className="flex items-center space-x-2">
+              <span className="hidden items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-2 text-[11px] font-semibold text-slate-300 sm:inline-flex">
+                <FiLock className="h-3.5 w-3.5 text-brand-orange" aria-hidden="true" />
+                Local y privado
+              </span>
               <button
                 onClick={toggleDarkMode}
                 className="p-2 rounded-full text-white hover:bg-white/10 transition-colors duration-200"
@@ -600,11 +604,45 @@ function AppModern() {
 
       {/* Main content */}
       <main className="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
+        <section className="relative mb-6 overflow-hidden rounded-xl border border-white/10 bg-[#0e3146] p-6 text-white shadow-[0_24px_60px_rgba(8,27,42,0.16)] sm:p-8">
+          <div
+            className="pointer-events-none absolute inset-0 opacity-10"
+            style={{
+              backgroundImage:
+                'radial-gradient(#2a99c9 1px, transparent 1px)',
+              backgroundSize: '22px 22px',
+            }}
+          />
+          <div className="relative z-10 flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+            <div className="max-w-3xl">
+              <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-white/70">
+                <span className="h-1.5 w-1.5 rounded-full bg-brand-orange" />
+                Client-Side Engine · v1.0
+              </span>
+              <h1 className="font-display text-3xl font-black tracking-tight sm:text-4xl">
+                Crea códigos QR sin entregar tus datos.
+              </h1>
+              <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-300 sm:text-base">
+                Genera, personaliza y descarga QR para enlaces, contactos,
+                redes, mensajes y ubicaciones. Todo sucede en tu navegador.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2 text-[11px] font-semibold uppercase tracking-wider text-slate-300">
+              <span className="rounded-full border border-brand-blue/30 bg-brand-blue/10 px-3 py-1.5">
+                Zero tracking
+              </span>
+              <span className="rounded-full border border-brand-orange/30 bg-brand-orange/10 px-3 py-1.5 text-orange-200">
+                Sin backend
+              </span>
+            </div>
+          </div>
+        </section>
+
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Left sidebar - QR type selection and form */}
           <div className="lg:col-span-2 space-y-6">
             {/* QR type selection */}
-            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg overflow-hidden">
+            <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm dark:border-brand-border dark:bg-brand-surface">
               <div className="p-4 border-b border-gray-200 dark:border-gray-700">
                 <h2 className="text-lg font-medium text-gray-900 dark:text-white">Tipo de Código QR</h2>
               </div>
@@ -637,7 +675,7 @@ function AppModern() {
             </div>
 
             {/* Form content based on selected type */}
-            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg overflow-hidden">
+            <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm dark:border-brand-border dark:bg-brand-surface">
               <div className="p-4 border-b border-gray-200 dark:border-gray-700">
                 <h2 className="text-lg font-medium text-gray-900 dark:text-white">
                   {type === 'url' && 'URL'}
@@ -1050,7 +1088,7 @@ function AppModern() {
 
           {/* Right sidebar - QR preview and download options */}
           <div className="lg:sticky lg:top-6 h-fit">
-            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg overflow-hidden">
+            <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm dark:border-brand-border dark:bg-brand-surface">
               <div className="p-4 border-b border-gray-200 dark:border-gray-700">
                 <h2 className="text-lg font-medium text-gray-900 dark:text-white">Vista Previa</h2>
               </div>
@@ -1111,7 +1149,7 @@ function AppModern() {
           </div>
 
           {/* Appearance section - QR style options */}
-          <div id="appearance" className="scroll-mt-24 bg-white dark:bg-gray-800 rounded-lg shadow-lg overflow-hidden lg:col-span-2">
+          <div id="appearance" className="scroll-mt-24 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm dark:border-brand-border dark:bg-brand-surface lg:col-span-2">
             <div className="p-4 border-b border-gray-200 dark:border-gray-700">
               <h2 className="text-lg font-medium text-gray-900 dark:text-white">
                 <FiEye className="inline mr-2 -mt-0.5" />
@@ -1258,7 +1296,7 @@ function AppModern() {
 
             {/* History section */}
             {history.length > 0 && (
-              <div className="mt-6 bg-white dark:bg-gray-800 rounded-lg shadow-lg overflow-hidden lg:col-span-3">
+              <div className="mt-6 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm dark:border-brand-border dark:bg-brand-surface lg:col-span-3">
                 <div className="p-4 border-b border-gray-200 dark:border-gray-700 flex justify-between items-center">
                   <h3 className="text-lg font-medium text-gray-900 dark:text-white">Historial</h3>
                   <button
