@@ -22,6 +22,8 @@ import {
   FiSun,
   FiMoon,
   FiEye,
+  FiExternalLink,
+  FiGithub,
 } from 'react-icons/fi';
 
 // Cargar componentes dinámicamente
@@ -1312,6 +1314,35 @@ function AppModern() {
         </div>
       </main>
 
+      <footer className="border-t border-brand-border bg-brand-navy px-4 py-5 text-xs text-slate-400 sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 sm:flex-row">
+          <p className="text-center sm:text-left">
+            Pedro Carranza · The Lab ·{' '}
+            <span className="font-medium text-slate-200">
+              100% client-side y sin rastreo.
+            </span>
+          </p>
+          <div className="flex items-center gap-4">
+            <a
+              href="https://pedrocarranza.com"
+              className="inline-flex items-center gap-1.5 transition hover:text-brand-blue"
+            >
+              pedrocarranza.com
+              <FiExternalLink className="h-3 w-3" aria-hidden="true" />
+            </a>
+            <a
+              href="https://github.com/draexx/qr-generator-app"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 font-medium transition hover:text-brand-orange"
+            >
+              <FiGithub className="h-3.5 w-3.5" aria-hidden="true" />
+              Código abierto
+              <FiExternalLink className="h-3 w-3" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      </footer>
 
       {/* Image Cropper Modal */}
       {cropModalOpen && imageForCrop && (
