@@ -1,8 +1,12 @@
-# QR Code Generator
+# QRE — Quick Response Engine
+
+[![CI](https://github.com/draexx/qr-generator-app/actions/workflows/ci.yml/badge.svg)](https://github.com/draexx/qr-generator-app/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/draexx/qr-generator-app)](https://github.com/draexx/qr-generator-app/releases)
+[![License](https://img.shields.io/github/license/draexx/qr-generator-app)](LICENSE)
 
 Una aplicación moderna para generar códigos QR personalizables con soporte para múltiples tipos de contenido.
 
-🔗 **Demo en vivo:** [https://qr-generator-app-7zt8.vercel.app](https://qr-generator-app-7zt8.vercel.app)
+🔗 **Aplicación:** [https://qr.pedrocarranza.com](https://qr.pedrocarranza.com)
 
 ## Características
 
@@ -69,6 +73,20 @@ pnpm build
 ```
 
 Los archivos de producción se generarán en la carpeta `dist`.
+
+## Versiones y releases
+
+Las releases se preparan automáticamente mediante Release Please a partir de
+commits convencionales en `main`:
+
+- `feat:` propone un incremento `minor`.
+- `fix:` propone un incremento `patch`.
+- `feat!:` o `BREAKING CHANGE:` propone un incremento `major`.
+- `docs:`, `test:` y `ci:` no incrementan la versión por sí solos.
+
+Los cambios se acumulan en un Release PR. Al fusionarlo, GitHub crea el tag,
+actualiza el changelog y publica la release. No es necesario publicar una
+release por cada commit.
 
 ## Licencia
 
