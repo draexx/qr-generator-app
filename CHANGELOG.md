@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0](https://github.com/draexx/qr-generator-app/compare/v1.0.0...v1.1.0) (2026-12-04)
+
+
+### Features
+
+* actualizar acción de release-please a la versión 5 ([10b8d86](https://github.com/draexx/qr-generator-app/commit/10b8d867159a8885e97eb6d679813e8d0fb2c3a0))
+
 ## 1.0.0 (2026-12-03)
 
 
