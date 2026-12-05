@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.1.0](https://github.com/draexx/qr-generator-app/compare/v1.0.0...v1.1.0) (2026-12-05)
+
+
+### Features
+
+* actualizar acción de release-please a la versión 5 ([10b8d86](https://github.com/draexx/qr-generator-app/commit/10b8d867159a8885e97eb6d679813e8d0fb2c3a0))
+* mejorar estilos en el componente AppModern ([5a1e3e1](https://github.com/draexx/qr-generator-app/commit/5a1e3e1e6d01677de29bf5cffa8887a4656aa18f))
+
 ## 1.0.0 (2026-12-03)
 
 
