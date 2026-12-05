@@ -526,7 +526,7 @@ function AppModern() {
                 />
               </div>
               <div className="flex flex-col leading-tight">
-                <span className="font-display text-base font-black tracking-[0.1em] text-white">
+                <span className="font-display text-base font-black tracking-widest text-white">
                   QRE
                 </span>
                 <span className="mt-1 font-display text-[9px] font-semibold uppercase tracking-[0.18em] text-slate-400">
@@ -1315,7 +1315,7 @@ function AppModern() {
                         className="flex items-center p-2 rounded-md hover:bg-gray-50 dark:hover:bg-gray-700 cursor-pointer"
                         onClick={() => loadFromHistory(item)}
                       >
-                        <div className="h-10 w-10 flex-shrink-0 bg-gray-100 dark:bg-gray-600 rounded flex items-center justify-center">
+                        <div className="h-10 w-10 shrink-0 bg-gray-100 dark:bg-gray-600 rounded flex items-center justify-center">
                           {item.type === 'url' && <FiLink className="h-5 w-5 text-gray-500 dark:text-gray-300" />}
                           {item.type === 'text' && <FiFileText className="h-5 w-5 text-gray-500 dark:text-gray-300" />}
                           {item.type === 'vcard' && <FiUser className="h-5 w-5 text-gray-500 dark:text-gray-300" />}
@@ -1397,7 +1397,7 @@ function AppModern() {
                     Recortar imagen
                   </h3>
                   <div className="mt-2">
-                    <ImageCropper 
+                    <ImageCropper
                       imageUrl={imageForCrop}
                       onCropComplete={handleCropComplete}
                       onClose={() => setCropModalOpen(false)}
